@@ -7,7 +7,7 @@ name = "accent-asr"
 version = "0.1.0"
 description = "How well does Whisper transcribe different English accents, and can fine-tuning close the gap?"
 requires-python = ">=3.10"
-dependencies = ["numpy", "pandas", "soundfile", "torch", "transformers"]
+dependencies = ["numpy", "pandas", "soundfile", "torch", "transformers", "peft"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
