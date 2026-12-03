@@ -13,6 +13,9 @@ from .setups import build_model, count_parameters
 from .text import whisper_normaliser
 from .wer import utterance_errors
 
+import shutil
+from huggingface_hub import hf_hub_download
+
 DEFAULT_LR = {"full": 1e-5, "encoder": 1e-5, "decoder": 1e-5, "lora": 1e-3}
 
 def train_one_epoch(model, loader, optimizer, scheduler, device):
@@ -114,6 +117,11 @@ def fine_tune(setup, train_df, val_df, data_dir, out_dir, epochs=5, patience=2, 
     out.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(out)
     processor.save_pretrained(out)
+
+    # This transformers version doesn't save Whisper's spelling table (normalizer.json);
+    # copy it from the original model so text is normalised exactly as in Part 1.
+    shutil.copy(hf_hub_download(model_name, "normalizer.json"), out / "normalizer.json")
+
     pd.DataFrame(history).assign(setup=setup, lr=lr, trainable_params=trainable).to_csv(
         out / "history.csv", index=False)
     print(f"best: epoch {best_epoch}, val WER {best_wer:.4f} -> saved to {out}")
