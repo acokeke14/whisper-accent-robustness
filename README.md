@@ -234,3 +234,8 @@ pip install -e .
 - Zhao et al. (2018). *L2-ARCTIC: A Non-native English Speech Corpus*. Interspeech.
 - Kominek & Black (2004). *The CMU Arctic speech databases*. ISCA Speech Synthesis Workshop.
 - Hu et al. (2022). *LoRA: Low-Rank Adaptation of Large Language Models*. ICLR.
+
+## AI declaration
+
+Generative AI (Anthropic's Claude) was used to support code development and error checking in this project.
+The research questions, experiment design, key decisions and the interpretation of the results are my own.
