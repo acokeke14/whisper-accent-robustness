@@ -150,7 +150,8 @@ Two fine-tuned models produced a repetition loop on one clip each, cut off only 
 | Decoder only | SKA (Arabic) | "camour looked at his hand with a slight slight slight …" (116 extra words) | 27.1% / 23.8% |
 | LoRA | LXC (Mandarin) | "let us see if saint saint saint …" (56 extra words) | 32.2% / 30.4% |
 
-The decoder-only model's apparent Arabic side effect (+2.9 points) comes almost entirely from this single clip: without it, Arabic improves slightly. The clips are kept in all reported results, because they're real model behaviour. Standard mitigations (a repetition penalty, `no_repeat_ngram_size`, or Whisper's compression-ratio fallback) were not applied.
+The decoder-only model's apparent Arabic side effect (+2.9 points) comes almost entirely from this single clip:
+without it, Arabic improves slightly. The clips are kept in all reported results.
 
 ---
 
