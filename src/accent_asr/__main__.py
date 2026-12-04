@@ -39,6 +39,10 @@ def main(argv=None):
     ft.add_argument("--seed", type=int, default=42)
 
 
+    fg = sub.add_parser("figures", help="draw the README charts and tables from the results CSVs.")
+    fg.add_argument("--results", default="results")
+    fg.add_argument("--out", default="figures")
+
 
     args = parser.parse_args(argv)
     if args.command == "evaluate":
@@ -56,10 +60,16 @@ def main(argv=None):
         from .finetune import fine_tune
         from .splits import make_splits
 
+
         train, val, _ = make_splits(load_manifest(f"{args.data}/manifest.csv"))
         fine_tune(args.setup, train, val, args.data, f"{args.results}/{args.setup}",
                   epochs=args.epochs, patience=args.patience, lr=args.lr,
                   batch_size=args.batch_size, seed=args.seed)
+
+    elif args.command == "figures":
+        from .figures import make_all
+        make_all(args.results, args.out)
+
 
 if __name__ == "__main__":
     main()
